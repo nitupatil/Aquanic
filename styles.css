@@ -16,3 +16,15 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.footer-wave img{animation:none}.reveal{opacity:1;transform:none;transition:none}*{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 
 .hero{isolation:isolate;overflow:hidden}.hero-video-layer{position:absolute;inset:0;z-index:-2;overflow:hidden;background:linear-gradient(115deg,#061c50,#0b4e9b 55%,#e7f8ff)}.hero-video-layer:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,20,57,.82),rgba(5,42,100,.54) 48%,rgba(4,39,89,.22))}.hero-video-layer video{width:100%;height:100%;object-fit:cover;opacity:.72;filter:saturate(.88) contrast(1.05)}.hero-copy{position:relative;z-index:2;color:#fff}.hero-copy .eyebrow,.hero-copy .hero-lead,.hero-copy .hero-proof{color:#eaf7ff}.hero-copy h1{color:#fff}.hero-copy h1 em{color:#7ce8ff}.hero-copy .text-link{color:#fff}.hero-product{position:relative;z-index:2}.hero-product>img:first-of-type{width:min(100%,480px);height:auto;object-fit:contain;filter:drop-shadow(0 24px 28px #001b4650)}.hero-bottle-overlay{position:absolute!important;width:35%!important;right:-3%!important;bottom:2%!important;z-index:3;filter:drop-shadow(0 16px 22px #001b4640)!important;animation:bottleFloat 5s ease-in-out infinite}@keyframes bottleFloat{0%,100%{transform:translateY(0) rotate(1deg)}50%{transform:translateY(-13px) rotate(-1deg)}}.product-image img{object-fit:contain!important;mix-blend-mode:multiply}.product-image{isolation:isolate}.delivery-section{position:relative;overflow:hidden;padding-bottom:112px}.delivery-truck-track{position:absolute;bottom:12px;left:0;width:100%;height:92px;overflow:hidden;pointer-events:none}.delivery-truck-track:before{content:"";position:absolute;left:0;right:0;bottom:14px;border-bottom:2px dashed rgba(255,255,255,.42)}.delivery-truck{position:absolute;bottom:10px;left:-320px;width:250px;animation:aquanicTruckDrive 18s linear infinite;filter:drop-shadow(0 10px 8px #001e4a45)}.delivery-truck svg{width:100%;height:auto;overflow:visible}@keyframes aquanicTruckDrive{0%{transform:translateX(0)}100%{transform:translateX(calc(100vw + 650px))}}@media(max-width:700px){.hero-video-layer:after{background:linear-gradient(180deg,rgba(4,20,57,.75),rgba(5,42,100,.55))}.hero-product>img:first-of-type{max-height:440px}.hero-bottle-overlay{width:31%!important;right:0!important}.delivery-section{padding-bottom:98px}.delivery-truck{width:205px}}@media(prefers-reduced-motion:reduce){.hero-bottle-overlay,.delivery-truck{animation:none!important;display:none}.hero-video-layer video{display:none}}
+
+/* Ensure the cinematic banner video sits above the hero background */
+.hero{background:transparent!important}
+.hero-video-layer{z-index:0!important}
+.hero-video-layer:after{z-index:1}
+.hero-water{z-index:1;opacity:.12;mix-blend-mode:screen}
+.hero-copy,.hero-product,.hero-bottom-note{z-index:2}
+.hero-product{z-index:2!important}
+.hero-bottom-note{color:#e5f5ff}
+.hero-copy .eyebrow{color:#bceaff}
+.hero-copy .hero-proof strong{color:#fff}
+.hero-copy .hero-proof small{color:#d0e8ff}
