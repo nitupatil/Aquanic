@@ -29,3 +29,5 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
 } else {
   revealTargets.forEach(element => element.classList.add('is-visible'));
 }
+
+const heroVideo=document.querySelector('.hero-video-layer video');if(heroVideo){heroVideo.addEventListener('error',()=>heroVideo.style.display='none');const play=heroVideo.play();if(play&&play.catch)play.catch(()=>{});}
