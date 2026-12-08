@@ -51,3 +51,64 @@
  .hero-bottle-overlay{width:29%!important;max-height:72%;right:0!important;bottom:0!important}
  .hero-video-layer:after{background:linear-gradient(180deg,rgba(3,17,52,.84),rgba(4,35,91,.58))}
 }
+/* Premium Aquanic editorial direction */
+:root{--ink:#071a3d;--blue:#0646a5;--cyan:#6edcf5;--paper:#f5f8fc}
+body{background:#fff;color:var(--ink);font-family:'DM Sans',sans-serif}
+.announcement{letter-spacing:.025em}
+.site-header{background:rgba(255,255,255,.92);backdrop-filter:blur(18px);border-bottom:1px solid #e8eef7}
+.brand-name{letter-spacing:-.065em;font-weight:800}
+.brand-sub{letter-spacing:.19em}
+.nav-links a{font-weight:600}
+.hero{min-height:760px;padding-top:92px;padding-bottom:70px;grid-template-columns:1fr 1fr;align-items:center}
+.hero-copy{max-width:590px}
+.hero-copy h1{font-size:clamp(3.6rem,6.7vw,6.8rem);line-height:.98;letter-spacing:-.075em;font-weight:700}
+.hero-copy h1 em{font-style:normal;color:#76e5ff}
+.hero-lead{font-size:1.08rem;line-height:1.8;max-width:450px}
+.hero-product{height:590px;display:flex;align-items:center;justify-content:center}
+.hero-product>img:first-of-type{width:auto;height:100%;max-width:72%;object-fit:contain;filter:drop-shadow(0 24px 34px #001b4655)}
+.hero-bottle-overlay{width:30%!important;max-height:69%;right:2%!important;bottom:0!important}
+.hero-bottom-note{letter-spacing:.2em}
+.trust-strip{background:#f5f8fd;border-top:1px solid #e9eff8;border-bottom:1px solid #e9eff8}
+.section{padding-top:120px;padding-bottom:120px}
+.section-heading h2,.promise-copy h2,.delivery-top h2,.poster-copy h2,.contact-section h2{letter-spacing:-.065em}
+.product-card{border:1px solid #e8edf5;border-radius:6px;overflow:hidden;box-shadow:0 18px 50px #09234c0a}
+.product-image{background:linear-gradient(145deg,#f3f8ff,#e6f2ff);min-height:440px}
+.product-image.image-light{background:linear-gradient(145deg,#f9fbfe,#e9f5fc)}
+.product-image img{max-height:400px;padding:22px;mix-blend-mode:normal!important;filter:drop-shadow(0 18px 25px #09234c18)}
+.product-info{padding:28px}
+.product-info h3{letter-spacing:-.04em}
+.promise-section{background:#f5f8fc}
+.promise-art img{object-fit:cover}
+.delivery-section{background:linear-gradient(130deg,#061c4b,#0750a8 68%,#0878ba)}
+.campaign-section{display:grid;grid-template-columns:1.08fr .92fr;gap:8vw;align-items:center;padding:120px max(7vw,24px);background:#f6f9fd}
+.campaign-image{position:relative;min-height:520px;overflow:hidden;background:#eaf3fc}
+.campaign-image img{width:100%;height:100%;min-height:520px;position:absolute;inset:0;object-fit:cover;object-position:center}
+.campaign-copy{max-width:520px}
+.campaign-kicker{font-size:1rem;letter-spacing:.16em;text-transform:uppercase;color:#3876b6;margin:28px 0 12px}
+.campaign-copy h2{font-size:clamp(2.6rem,4.5vw,4.8rem);line-height:1.02;letter-spacing:-.065em}
+.campaign-copy h2 em{font-style:normal;color:#0872bf}
+.campaign-copy>p:not(.campaign-kicker){line-height:1.9;color:#5a6d88;margin:26px 0 32px}
+.campaign-copy .text-link{color:#0a3c80}
+.poster-section{padding-top:110px;padding-bottom:110px}
+.contact-section{background:#f4f8fd}
+.btn-primary{background:#074aa7;box-shadow:0 12px 28px #074aa72b}
+.btn-primary:hover{background:#052f75;transform:translateY(-2px)}
+.site-footer{background:#061a40}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr;min-height:0;padding:72px 7vw 90px}
+ .hero-copy{max-width:700px}
+ .hero-product{height:510px;margin-top:20px}
+ .campaign-section{grid-template-columns:1fr;gap:40px;padding:80px 7vw}
+ .campaign-image,.campaign-image img{min-height:420px}
+}
+@media(max-width:600px){
+ .hero{padding-top:55px}
+ .hero-copy h1{font-size:clamp(3.3rem,14vw,5rem)}
+ .hero-product{height:420px}
+ .hero-product>img:first-of-type{max-width:75%}
+ .hero-bottle-overlay{width:31%!important}
+ .section{padding-top:82px;padding-bottom:82px}
+ .campaign-section{padding:72px 6vw}
+ .campaign-image,.campaign-image img{min-height:340px}
+}
+@media(prefers-reduced-motion:reduce){.hero-bottle-overlay{animation:none}}
