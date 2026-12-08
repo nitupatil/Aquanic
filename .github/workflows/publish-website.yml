@@ -1,0 +1,36 @@
+name: Publish Aquanic homepage
+on:
+  push:
+    paths:
+      - ".github/workflows/publish-website.yml"
+      - "aquanic-website.zip"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Extract website into repository root
+        run: |
+          unzip -o aquanic-website.zip -d /tmp/aquanic-site
+          test -f /tmp/aquanic-site/aquanic-website/index.html
+          cp -a /tmp/aquanic-site/aquanic-website/. .
+          test -f index.html
+          test -f assets/images/aquanic-20l-jar.jpg
+          test -f assets/images/aquanic-5l-jar.jpg
+      - name: Commit published website files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html styles.css script.js README.md assets
+          if git diff --cached --quiet; then
+            echo "Website files are already current."
+          else
+            git commit -m "Publish Aquanic website with index.html [skip ci]"
+            git push
+          fi
