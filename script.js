@@ -30,4 +30,12 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
   revealTargets.forEach(element => element.classList.add('is-visible'));
 }
 
-const heroVideo=document.querySelector('.hero-video-layer video');if(heroVideo){heroVideo.addEventListener('error',()=>heroVideo.style.display='none');const play=heroVideo.play();if(play&&play.catch)play.catch(()=>{});}
+const heroVideo=document.querySelector('.hero-video-layer video');
+if(heroVideo){
+  heroVideo.muted=true;
+  heroVideo.loop=true;
+  heroVideo.playsInline=true;
+  heroVideo.addEventListener('error',()=>heroVideo.classList.add('video-unavailable'));
+  const play=heroVideo.play();
+  if(play&&play.catch)play.catch(()=>{});
+}
