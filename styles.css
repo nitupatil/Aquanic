@@ -28,3 +28,26 @@
 .hero-copy .eyebrow{color:#bceaff}
 .hero-copy .hero-proof strong{color:#fff}
 .hero-copy .hero-proof small{color:#d0e8ff}
+
+/* Aquanic product cut-outs and cinematic home-delivery hero */
+.hero{min-height:700px;background:#05265f!important}
+.hero-video-layer{z-index:0!important}
+.hero-video-layer video{opacity:.78;object-position:center}
+.hero-video-layer:after{background:linear-gradient(90deg,rgba(3,17,52,.88) 0%,rgba(4,35,91,.62) 48%,rgba(3,31,79,.18) 100%)}
+.hero-water{z-index:1;opacity:.14}
+.hero-copy,.hero-product,.hero-bottom-note{z-index:2}
+.hero-product{height:570px;display:flex;align-items:center;justify-content:center}
+.hero-product>img:first-of-type{height:100%;width:auto;max-width:75%;object-fit:contain}
+.hero-bottle-overlay{width:30%!important;max-height:75%;right:0!important;bottom:0!important;object-fit:contain;z-index:3;filter:drop-shadow(0 18px 24px #001b4650)!important}
+.hero-sticker{display:none}
+.hero-copy .hero-proof{margin-top:42px}
+.hero-copy .hero-proof strong{color:#fff}
+.hero-copy .hero-proof small{color:#d8eaff}
+.product-image img{mix-blend-mode:normal!important}
+@media(max-width:650px){
+ .hero{min-height:0;padding-top:48px}
+ .hero-product{height:410px;margin-top:18px}
+ .hero-product>img:first-of-type{max-width:82%;height:100%}
+ .hero-bottle-overlay{width:29%!important;max-height:72%;right:0!important;bottom:0!important}
+ .hero-video-layer:after{background:linear-gradient(180deg,rgba(3,17,52,.84),rgba(4,35,91,.58))}
+}
