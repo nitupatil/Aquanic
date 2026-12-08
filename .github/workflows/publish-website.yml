@@ -3,7 +3,7 @@ on:
   push:
     paths:
       - ".github/workflows/publish-website.yml"
-      - "aquanic-website.zip"
+      - ".github/assets/aquanic-site-part3"
   workflow_dispatch:
 permissions:
   contents: write
@@ -17,7 +17,8 @@ jobs:
           persist-credentials: true
       - name: Extract website into repository root
         run: |
-          unzip -o aquanic-website.zip -d /tmp/aquanic-site
+          cat .github/assets/aquanic-site-part1 .github/assets/aquanic-site-part2 .github/assets/aquanic-site-part3 | base64 --decode > /tmp/aquanic-site.zip
+          unzip -o /tmp/aquanic-site.zip -d /tmp/aquanic-site
           test -f /tmp/aquanic-site/aquanic-website/index.html
           cp -a /tmp/aquanic-site/aquanic-website/. .
           test -f index.html
