@@ -1,37 +1,27 @@
-name: Publish Aquanic homepage
+name: Validate Aquanic website
 on:
   push:
+    branches: [main]
     paths:
-      - ".github/workflows/publish-website.yml"
-      - ".github/assets/aquanic-site-part3"
+      - "index.html"
+      - "styles.css"
+      - "script.js"
+      - "assets/**"
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
-  publish:
+  validate:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          persist-credentials: true
-      - name: Extract website into repository root
+      - uses: actions/checkout@v4
+      - name: Check homepage and required assets
         run: |
-          cat .github/assets/aquanic-site-part1 .github/assets/aquanic-site-part2 .github/assets/aquanic-site-part3 | base64 --decode > /tmp/aquanic-site.zip
-          unzip -o /tmp/aquanic-site.zip -d /tmp/aquanic-site
-          test -f /tmp/aquanic-site/aquanic-website/index.html
-          cp -a /tmp/aquanic-site/aquanic-website/. .
-          test -f index.html
-          test -f assets/images/aquanic-20l-jar.jpg
-          test -f assets/images/aquanic-5l-jar.jpg
-      - name: Commit published website files
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html styles.css script.js README.md assets
-          if git diff --cached --quiet; then
-            echo "Website files are already current."
-          else
-            git commit -m "Publish Aquanic website with index.html [skip ci]"
-            git push
-          fi
+          test -s index.html
+          test -s styles.css
+          test -s script.js
+          test -s assets/images/aquanic-20l-jar.png
+          test -s assets/images/aquanic-5l-bottle.png
+          test -s assets/images/aquanic-delivery-poster.jpg
+          test -s assets/images/aquanic-20l-jar.jpg
+          grep -q "Freshness in Every Drop" index.html
