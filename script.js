@@ -30,6 +30,7 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
   revealTargets.forEach(element => element.classList.add('is-visible'));
 }
 
+document.querySelectorAll('.campaign-section,.campaign-image,.campaign-copy').forEach(el=>el.classList.add('reveal'));
 const heroVideo=document.querySelector('.hero-video-layer video');
 if(heroVideo){
   heroVideo.muted=true;
