@@ -1,35 +1,24 @@
 # Aquanic Website
 
-A responsive static homepage for Aquanic Purified Drinking Water.
+Premium, mobile-first website for Aquanic Purified Drinking Water.
 
-## Run locally
+## Website experience
+- Full-bleed hero with a looping water video, deep-blue gradient overlay and layered 20L / 5L product cut-outs.
+- Responsive navigation, smooth scroll, subtle floating product motion and WhatsApp order actions.
+- Product range, brand story, campaign photography, Pune delivery areas and contact section.
+- SEO metadata, social preview metadata, semantic HTML and reduced-motion support.
 
-Open `index.html` in a browser, or run a local static server from this folder:
-
-```bash
-python -m http.server 8000
-```
-
-Then visit http://localhost:8000.
+## Local preview
+Open `index.html` in a browser, or run `python -m http.server 8000` from the repository root.
 
 ## Deploy
+GitHub Pages is configured for the repository. Pushes to `main` publish the site. The validation workflow checks the homepage and its required image assets.
 
-- **GitHub Pages:** Upload the contents of this folder to a repository, then enable Pages for the branch/root folder.
-- **Hostinger:** Upload the contents of this folder (not the enclosing folder) into `public_html`.
-
-## Included
-
-- `index.html` — homepage structure and content
-- `styles.css` — responsive visual design
-- `script.js` — mobile navigation and footer year
-- `assets/images/` — supplied Aquanic product photos, supplied campaign poster, and generated water-wave visual
-- `assets/brand/` — favicon and supplied print-ready label PDFs
-
-## Business details used
-
-- WhatsApp / phone: 9922512641
+## Business details
+- WhatsApp: +91 99225 12641
 - Email: hello.aquanic@gmail.com
-- Service areas: Shivajinagar, Model Colony, Deccan, JM Road, FC Road, Tilak Road, Sadashiv Peth, Narayan Peth, other Peth areas and nearby Pune areas
-- 20L jar delivery starting price shown as ₹50; confirm final price and availability with Aquanic.
+- Service areas: Shivajinagar, Model Colony, Deccan, JM Road, FC Road, Tilak Road, Sadashiv Peth, Narayan Peth and nearby Pune areas.
+- 20L jar delivery starts from ₹50 in selected service areas. Confirm availability and current pricing via WhatsApp.
 
-All order buttons open WhatsApp with a pre-filled message. No payment gateway, order database, or admin panel is connected in this static homepage.
+## Notes
+The hero video uses the existing Pixabay MP4 source. `assets/images/water-wave-hero.png` is its poster fallback. WhatsApp buttons open pre-filled messages; the site does not process online payments or store orders.
