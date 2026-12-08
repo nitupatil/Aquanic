@@ -10,3 +10,22 @@ navigation?.querySelectorAll('a').forEach(link => link.addEventListener('click',
   menuButton?.setAttribute('aria-expanded', 'false');
 }));
 document.querySelector('#year').textContent = new Date().getFullYear();
+
+const revealTargets = document.querySelectorAll('.hero-copy,.hero-product,.trust-strip>div,.section-heading,.product-card,.promise-art,.promise-copy,.delivery-top,.area-list span,.poster-frame,.poster-copy,.contact-section>*');
+revealTargets.forEach((element, index) => {
+  element.classList.add('reveal');
+  if (element.matches('.area-list span')) element.style.transitionDelay = `${(index % 5) * 55}ms`;
+});
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+  revealTargets.forEach(element => observer.observe(element));
+} else {
+  revealTargets.forEach(element => element.classList.add('is-visible'));
+}
