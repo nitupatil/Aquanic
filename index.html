@@ -1,70 +1,1252 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#09245b">
-<meta name="description" content="Aquanic brings convenient drinking water delivery to homes and workplaces in Pune. Freshness in Every Drop.">
-<title>Aquanic — Freshness in Every Drop</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B2D82">
+  <meta name="description" content="Aquanic brings convenient drinking water delivery to homes and workplaces in Pune. Freshness in Every Drop.">
+  <title>Aquanic — Freshness in Every Drop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Extracted from Aquanic 20L & 5L Product Labels */
+      --brand-primary: #0B2D82;
+      --brand-primary-hover: #082266;
+      --brand-deep: #071A42;
+      --brand-aqua: #00AEE8;
+      --brand-aqua-soft: #E6F7FD;
+      --brand-gold: #C99728;
+
+      /* Minimalist Neutral Surfaces */
+      --bg-white: #FFFFFF;
+      --bg-surface: #F4F8FD;
+      --bg-card: #FFFFFF;
+      --border: #E2ECF7;
+      --text-main: #071A42;
+      --text-muted: #516480;
+      --text-light: #7A8DA8;
+
+      /* Layout & Motion */
+      --container: 1180px;
+      --radius-sm: 10px;
+      --radius-md: 18px;
+      --radius-lg: 26px;
+      --radius-pill: 999px;
+      --shadow-sm: 0 2px 10px rgba(7, 26, 66, 0.04);
+      --shadow-md: 0 14px 36px rgba(11, 45, 130, 0.08);
+      --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--text-main);
+      background: var(--bg-white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ---------- Top Utility Bar ---------- */
+    .topline {
+      background: var(--brand-deep);
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.82rem;
+      font-weight: 500;
+      text-align: center;
+      padding: 9px 16px;
+      letter-spacing: 0.01em;
+    }
+
+    .topline a {
+      color: #6CD8FF;
+      font-weight: 600;
+      margin-left: 6px;
+      transition: opacity var(--transition);
+    }
+
+    .topline a:hover {
+      opacity: 0.85;
+      text-decoration: underline;
+    }
+
+    /* ---------- Sticky Header ---------- */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid transparent;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .nav.scrolled {
+      border-bottom-color: var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--brand-primary);
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--brand-primary), var(--brand-aqua));
+      display: grid;
+      place-items: center;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color var(--transition);
+      position: relative;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--brand-primary);
+    }
+
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--brand-aqua);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: var(--radius-pill);
+      font-size: 0.94rem;
+      font-weight: 600;
+      background: var(--brand-primary);
+      color: #FFFFFF;
+      border: 1.5px solid var(--brand-primary);
+      cursor: pointer;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--brand-primary-hover);
+      border-color: var(--brand-primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(11, 45, 130, 0.22);
+    }
+
+    .btn.secondary {
+      background: transparent;
+      color: var(--brand-primary);
+      border-color: var(--border);
+    }
+
+    .btn.secondary:hover {
+      background: var(--bg-surface);
+      border-color: var(--brand-primary);
+      box-shadow: none;
+    }
+
+    .btn.sm {
+      padding: 10px 18px;
+      font-size: 0.88rem;
+    }
+
+    .btn.white {
+      background: #FFFFFF;
+      color: var(--brand-primary);
+      border-color: #FFFFFF;
+    }
+
+    .btn.white:hover {
+      background: var(--brand-aqua-soft);
+      border-color: var(--brand-aqua-soft);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+    }
+
+    .menu-btn {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-white);
+      color: var(--brand-deep);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--transition);
+    }
+
+    .menu-btn:hover {
+      background: var(--bg-surface);
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: 74px;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 24px 28px;
+      z-index: 99;
+      box-shadow: var(--shadow-md);
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a {
+      padding: 12px 4px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-main);
+      border-bottom: 1px solid var(--bg-surface);
+    }
+
+    .mobile-drawer a:last-of-type {
+      border-bottom: none;
+    }
+
+    .mobile-drawer .drawer-cta {
+      margin-top: 14px;
+      width: 100%;
+    }
+
+    /* ---------- Hero Section ---------- */
+    .hero {
+      padding: 64px 0 88px;
+      background: radial-gradient(circle at 85% 20%, rgba(0, 174, 232, 0.09), transparent 48%),
+                  linear-gradient(180deg, #F8FBFF 0%, #FFFFFF 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 56px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--brand-aqua-soft);
+      color: var(--brand-primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 22px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--brand-aqua);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 4.8vw, 3.85rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      color: var(--brand-deep);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--brand-primary) 0%, var(--brand-aqua) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero .lead {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      max-width: 500px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .trust-item svg {
+      color: var(--brand-aqua);
+      flex-shrink: 0;
+    }
+
+    .trust-item.gold svg {
+      color: var(--brand-gold);
+    }
+
+    .hero-visual {
+      position: relative;
+      background: linear-gradient(155deg, #EFF6FF 0%, #FFFFFF 65%, #E8F7FD 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-image {
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius-md);
+      object-fit: contain;
+    }
+
+    .floating-note {
+      position: absolute;
+      left: 20px;
+      bottom: 20px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      padding: 12px 18px;
+      border-radius: 14px;
+      box-shadow: var(--shadow-sm);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .floating-note strong {
+      display: block;
+      color: var(--brand-primary);
+      font-size: 0.9rem;
+    }
+
+    /* ---------- Shared Section Styling ---------- */
+    .section {
+      padding: 88px 0;
+    }
+
+    .section.alt {
+      background: var(--bg-surface);
+    }
+
+    .section-head {
+      max-width: 580px;
+      margin-bottom: 48px;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--brand-aqua);
+      margin-bottom: 10px;
+    }
+
+    .section-head h2,
+    .split-copy h2 {
+      font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--brand-deep);
+      margin-bottom: 14px;
+    }
+
+    .section-head p,
+    .split-copy p {
+      font-size: 1.02rem;
+      color: var(--text-muted);
+    }
+
+    /* ---------- Product Grid ---------- */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(0, 174, 232, 0.45);
+    }
+
+    .product-photo {
+      background: var(--bg-surface);
+      border-radius: 14px;
+      height: 260px;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .product-photo img {
+      max-height: 100%;
+      width: auto;
+      object-fit: contain;
+      transition: transform 0.4s ease;
+    }
+
+    .product-card:hover .product-photo img {
+      transform: scale(1.04);
+    }
+
+    .product-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--brand-deep);
+      margin-bottom: 8px;
+    }
+
+    .product-card p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+
+    .product-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-top: 1px solid var(--border);
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+    }
+
+    .product-meta span {
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    .product-meta strong {
+      color: var(--brand-primary);
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .product-card .btn {
+      width: 100%;
+    }
+
+    /* ---------- Delivery Split Section ---------- */
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 56px;
+    }
+
+    .split-image {
+      width: 100%;
+      border-radius: var(--radius-lg);
+      object-fit: cover;
+      aspect-ratio: 4 / 3;
+      box-shadow: var(--shadow-md);
+    }
+
+    .check-list {
+      list-style: none;
+      margin: 26px 0 32px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      font-size: 0.96rem;
+      color: var(--brand-deep);
+    }
+
+    .check-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--brand-aqua-soft);
+      color: var(--brand-primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* ---------- Lifestyle Story Grid ---------- */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      grid-template-rows: repeat(2, 260px);
+      gap: 22px;
+    }
+
+    .story-card {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--brand-deep);
+    }
+
+    .story-card.story-large {
+      grid-row: span 2;
+    }
+
+    .story-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .story-card:hover img {
+      transform: scale(1.04);
+    }
+
+    .story-caption {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px;
+      background: linear-gradient(180deg, rgba(7, 26, 66, 0.02) 40%, rgba(7, 26, 66, 0.82) 100%);
+      color: #FFFFFF;
+    }
+
+    .story-caption span {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #70DAFF;
+      margin-bottom: 6px;
+    }
+
+    .story-caption h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    /* ---------- Features Strip ---------- */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .feature {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 30px;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .feature:hover {
+      border-color: rgba(0, 174, 232, 0.5);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--brand-aqua-soft);
+      color: var(--brand-primary);
+      display: grid;
+      place-items: center;
+      margin-bottom: 20px;
+    }
+
+    .feature h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--brand-deep);
+      margin-bottom: 10px;
+    }
+
+    .feature p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    /* ---------- CTA Band ---------- */
+    .cta-band {
+      background: linear-gradient(125deg, var(--brand-deep) 0%, var(--brand-primary) 65%, #0D47A1 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 56px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-band::after {
+      content: '';
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 174, 232, 0.35), transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-band h2 {
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 8px;
+    }
+
+    .cta-band p {
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 1rem;
+      max-width: 520px;
+    }
+
+    /* ---------- Footer ---------- */
+    .footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      padding: 64px 0 36px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand p {
+      margin-top: 14px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      max-width: 300px;
+    }
+
+    .footer h4 {
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brand-deep);
+      margin-bottom: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--brand-primary);
+    }
+
+    .copyright {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--text-light);
+    }
+
+    /* ---------- Mobile Sticky Action Bar ---------- */
+    .mobile-quick {
+      display: none;
+    }
+
+    /* ---------- Reveal Animation ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ---------- Responsive Breakpoints ---------- */
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .split {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .product-grid,
+      .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-bottom: 76px; /* Space for mobile sticky bar */
+      }
+
+      .nav-links,
+      .nav-actions .btn {
+        display: none;
+      }
+
+      .menu-btn {
+        display: inline-flex;
+      }
+
+      .hero {
+        padding: 40px 0 56px;
+      }
+
+      .section {
+        padding: 60px 0;
+      }
+
+      .product-grid,
+      .feature-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .story-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+      }
+
+      .story-card,
+      .story-card.story-large {
+        grid-row: auto;
+        height: 260px;
+      }
+
+      .cta-band {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 36px 26px;
+      }
+
+      .cta-band .btn {
+        width: 100%;
+      }
+
+      .floating-note {
+        position: static;
+        margin-top: 16px;
+      }
+
+      .mobile-quick {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 10px;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 95;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(14px);
+        border-top: 1px solid var(--border);
+        padding: 12px 16px;
+        box-shadow: 0 -6px 24px rgba(7, 26, 66, 0.08);
+      }
+
+      .mobile-quick .btn {
+        padding: 12px 16px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
 </head>
 <body>
-<div class="topline">Fresh water, delivered to your doorstep · <a href="tel:+919922512641">Call +91 99225 12641</a></div>
-<header class="nav"><div class="container nav-inner">
-<a class="brand" href="index.html"><span class="brand-mark">💧</span>Aquanic</a>
-<nav class="nav-links"><a class="active" href="index.html">Home</a><a href="#products">Our Water</a><a href="catalog.html">Order online</a><a href="aboutus.html">About us</a><a href="#delivery">Delivery</a><a href="contactus.html">Contact</a></nav>
-<a class="nav-cta" href="catalog.html">Order online ↗</a>
-<button class="menu-btn" aria-label="Open navigation" aria-expanded="false">☰</button>
-</div></header>
-<main>
-<section class="hero"><div class="container hero-grid">
-<div class="reveal"><span class="eyebrow"><i></i> Freshness in Every Drop</span>
-<h1>A little more<br><span>refreshment.</span><br>Every single day.</h1>
-<p class="lead">Make everyday hydration effortless. Aquanic brings convenient drinking-water delivery to your doorstep — for family moments, busy workdays and everything in between.</p>
-<div class="hero-actions"><a class="btn" href="catalog.html">Order online ↗</a><a class="btn secondary" href="catalog.html">Shop catalogue ↓</a></div>
-<div class="trust-row"><span><b>✦</b> Convenient doorstep delivery</span><span><b>✦</b> Home & workplace</span></div></div>
-<div class="hero-visual reveal"><div class="hero-glow"></div><span class="drop one"></span><span class="drop two"></span><span class="drop three"></span>
-<img class="hero-image" src="assets/images/Aquanic_ Freshness in Every Drop-10.png" alt="Aquanic — Freshness in Every Drop">
-<div class="floating-note"><strong>Freshness, delivered.</strong> Everyday hydration, made simple.</div></div>
-</div></section>
 
-<section class="section" id="products"><div class="container">
-<div class="section-head reveal"><span class="kicker">Made for your everyday</span><h2>Find your perfect pour.</h2><p>From the family-sized refill to a handy bottle, choose the Aquanic format that fits your day.</p></div>
-<div class="product-grid">
-<article class="product-card glass reveal"><div class="product-photo"><img src="assets/images/Aquanic 20L Premium Water Jar.png" alt="Aquanic 20 litre premium water jar"></div><h3>20L Premium Jar</h3><p>Your everyday hydration essential for homes, families and shared spaces.</p><div class="product-meta"><span>Home & workplace</span><strong>From ₹50</strong></div><a class="btn" href="catalog.html">Order this jar →</a></article>
-<article class="product-card glass reveal"><div class="product-photo"><img src="assets/images/Aquanic_5L_bottle_transparent.png" alt="Aquanic 5 litre water bottle"></div><h3>5L Water Bottle</h3><p>A convenient size for get-togethers, travel plans and extra water on hand.</p><div class="product-meta"><span>Easy everyday size</span><strong>₹70</strong></div><a class="btn" href="catalog.html">Order this bottle →</a></article>
-<article class="product-card glass reveal"><div class="product-photo"><img src="assets/images/Aquanic 20L Premium Water Jug.png" alt="Aquanic premium water jug"></div><h3>Premium Water Jug</h3><p>A practical hydration companion designed to sit beautifully in your space.</p><div class="product-meta"><span>Thoughtful design</span><strong>Aquanic</strong></div></article>
-</div></div></section>
+  <!-- Top Utility Bar -->
+  <div class="topline">
+    Fresh water delivered across Pune · <a href="tel:+919922512641">Call +91 99225 12641</a>
+  </div>
 
-<section class="section" id="delivery"><div class="container split">
-<img class="split-image reveal" src="assets/images/Pure by Nature Family Refreshment.png" alt="Family enjoying a refreshing moment with Aquanic water">
-<div class="split-copy reveal"><span class="kicker">A simpler way to stay refreshed</span><h2>More time for what matters.</h2>
-<p>Running out of drinking water shouldn't interrupt your day. Message Aquanic, tell us what you need and coordinate a delivery that works for you.</p>
-<ul class="check-list"><li>Simple WhatsApp ordering</li><li>Convenient 20L jar refills</li><li>Delivery for homes and workplaces</li><li>Friendly support when you need it</li></ul>
-<a class="btn" href="catalog.html">Check delivery details ↗</a></div>
-</div></section>
+  <!-- Sticky Navigation -->
+  <header class="nav" id="siteNav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+          </svg>
+        </span>
+        Aquanic
+      </a>
 
-<section class="section"><div class="container">
-<div class="section-head reveal"><span class="kicker">Hydration fits every lifestyle</span><h2>From the everyday to the extraordinary.</h2><p>Wherever the day takes you, make room for a refreshing pause.</p></div>
-<div class="story-grid">
-<article class="story-card story-large reveal"><img src="assets/images/Aquanic Premium Water Jug in Modern Kitchen.png" alt="Aquanic premium water jug in a modern kitchen"><div class="story-caption"><span>AT HOME</span><h3>Refreshment belongs in every room.</h3></div></article>
-<article class="story-card reveal"><img src="assets/images/Aquanic Water_ Gym Hydration Confidence.png" alt="Aquanic hydration for an active lifestyle"><div class="story-caption"><span>ON THE MOVE</span><h3>Keep your day flowing.</h3></div></article>
-<article class="story-card reveal"><img src="assets/images/Aquanic Premium Water Kitchen Advertisement-9.png" alt="Aquanic water in a modern home setting"><div class="story-caption"><span>MADE FOR LIFE</span><h3>Small moments. Better hydration.</h3></div></article>
-</div></div></section>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="active" href="index.html">Home</a>
+        <a href="#products">Our Water</a>
+        <a href="catalog.html">Order Online</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="#delivery">Delivery</a>
+        <a href="contactus.html">Contact</a>
+      </nav>
 
-<section class="section"><div class="container"><div class="feature-grid">
-<article class="feature glass reveal"><div class="feature-icon">💧</div><h3>Everyday freshness</h3><p>A refreshing part of your daily routine, from the first glass in the morning to the last one at night.</p></article>
-<article class="feature glass reveal"><div class="feature-icon">🚚</div><h3>Doorstep convenience</h3><p>Get in touch and arrange water delivery without making an extra trip.</p></article>
-<article class="feature glass reveal"><div class="feature-icon">🤝</div><h3>Here when you need us</h3><p>Have a question or need to plan a refill? Our team is just a call or message away.</p></article>
-</div></div></section>
-<section class="section"><div class="container"><div class="cta-band reveal"><div><h2>Ready for your next refill?</h2><p>Message Aquanic and place your water order in a few simple steps.</p></div><a class="btn" href="catalog.html">Start an order ↗</a></div></div></section>
-</main>
-<footer class="footer"><div class="container"><div class="footer-grid">
-<div><a class="brand" href="index.html"><span class="brand-mark">💧</span>Aquanic</a><p>Freshness in Every Drop. Everyday drinking water, delivered with care to homes, workplaces and active lives.</p></div>
-<div><h4>Explore</h4><div class="footer-links"><a href="index.html">Home</a><a href="aboutus.html">About Aquanic</a><a href="#products">Our water</a><a href="#delivery">Delivery</a></div></div>
-<div><h4>Information</h4><div class="footer-links"><a href="privacypolicy.html">Privacy policy</a><a href="terms.html">Terms & conditions</a><a href="contactus.html">Contact us</a></div></div>
-<div><h4>Get in touch</h4><div class="footer-links"><a href="tel:+919922512641">+91 99225 12641</a><a href="mailto:hello.aquanic@gmail.com">hello.aquanic@gmail.com</a><a href="https://wa.me/919922512641">WhatsApp Aquanic</a><span>Pune, Maharashtra, India</span></div></div>
-</div><div class="copyright"><span>© <span data-year></span> Aquanic. All rights reserved.</span><span>Freshness in Every Drop.</span></div></div></footer>
-<div class="mobile-quick"><a class="btn" href="catalog.html">💧 Order water online</a></div>
-<script src="assets/js/main.js"></script>
-</body></html>
+      <div class="nav-actions">
+        <a class="btn sm" href="catalog.html">Order Online ↗</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <a href="index.html">Home</a>
+    <a href="#products">Our Water</a>
+    <a href="catalog.html">Order Online</a>
+    <a href="aboutus.html">About Us</a>
+    <a href="#delivery">Delivery</a>
+    <a href="contactus.html">Contact</a>
+    <a class="btn drawer-cta" href="catalog.html">Order Water Online ↗</a>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> Freshness in Every Drop</span>
+          <h1>Pure hydration.<br><span>Delivered effortlessly</span><br>every single day.</h1>
+          <p class="lead">Pure by nature, safe for you. Aquanic brings crisp, RO + UV purified drinking water straight to your doorstep — for homes, families, and workplaces in Pune.</p>
+          <div class="hero-actions">
+            <a class="btn" href="catalog.html">Order Online ↗</a>
+            <a class="btn secondary" href="#products">Explore Formats ↓</a>
+          </div>
+          <div class="trust-row">
+            <span class="trust-item gold">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              RO + UV Purified
+            </span>
+            <span class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+              Doorstep Delivery
+            </span>
+            <span class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+              Home & Workplace
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <img class="hero-image" src="assets/images/Aquanic_ Freshness in Every Drop-10.png" alt="Aquanic — Freshness in Every Drop">
+          <div class="floating-note">
+            <strong>Clean & Safe Drinking Water</strong>
+            Scheduled refills made simple.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="section" id="products">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Our Water Formats</span>
+          <h2>Find your perfect pour.</h2>
+          <p>From daily family refills to portable bottles, choose the Aquanic pack that fits your routine.</p>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card reveal">
+            <div class="product-photo">
+              <img src="assets/images/Aquanic 20L Premium Water Jar.png" alt="Aquanic 20 litre premium water jar">
+            </div>
+            <h3>20L Premium Jar</h3>
+            <p>Your everyday hydration essential for homes, families, and shared office spaces.</p>
+            <div class="product-meta">
+              <span>Home & Workplace</span>
+              <strong>From ₹50</strong>
+            </div>
+            <a class="btn" href="catalog.html">Order 20L Jar →</a>
+          </article>
+
+          <article class="product-card reveal">
+            <div class="product-photo">
+              <img src="assets/images/Aquanic_5L_bottle_transparent.png" alt="Aquanic 5 litre water bottle">
+            </div>
+            <h3>5L Water Bottle</h3>
+            <p>A convenient carry-handle bottle for get-togethers, road trips, and extra water on hand.</p>
+            <div class="product-meta">
+              <span>Easy Carry Size</span>
+              <strong>₹70</strong>
+            </div>
+            <a class="btn" href="catalog.html">Order 5L Bottle →</a>
+          </article>
+
+          <article class="product-card reveal">
+            <div class="product-photo">
+              <img src="assets/images/Aquanic 20L Premium Water Jug.png" alt="Aquanic premium water jug">
+            </div>
+            <h3>Premium Water Jug</h3>
+            <p>A practical hydration companion designed to sit cleanly in modern kitchens and workspaces.</p>
+            <div class="product-meta">
+              <span>Thoughtful Design</span>
+              <strong>Aquanic</strong>
+            </div>
+            <a class="btn secondary" href="catalog.html">View in Catalogue →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Delivery Split Section -->
+    <section class="section alt" id="delivery">
+      <div class="container split">
+        <img class="split-image reveal" src="assets/images/Pure by Nature Family Refreshment.png" alt="Family enjoying a refreshing moment with Aquanic water">
+        <div class="split-copy reveal">
+          <span class="kicker">Effortless Delivery</span>
+          <h2>More time for what matters.</h2>
+          <p>Running out of drinking water shouldn't interrupt your day. Message Aquanic, share what you need, and coordinate a delivery slot that works for you.</p>
+          <ul class="check-list">
+            <li>
+              <span class="check-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+              Simple WhatsApp & online ordering
+            </li>
+            <li>
+              <span class="check-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+              Hygienic, sealed 20L jar refills
+            </li>
+            <li>
+              <span class="check-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+              Reliable delivery for homes and workplaces
+            </li>
+            <li>
+              <span class="check-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+              Responsive local support when you need it
+            </li>
+          </ul>
+          <a class="btn" href="catalog.html">Check Delivery Details ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lifestyle Gallery -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Drink Healthy, Live Healthy</span>
+          <h2>Made for every part of your day.</h2>
+          <p>Wherever the day takes you, stay refreshed with crisp, great-tasting water.</p>
+        </div>
+
+        <div class="story-grid">
+          <article class="story-card story-large reveal">
+            <img src="assets/images/Aquanic Premium Water Jug in Modern Kitchen.png" alt="Aquanic premium water jug in a modern kitchen">
+            <div class="story-caption">
+              <span>AT HOME</span>
+              <h3>Refreshment belongs in every room.</h3>
+            </div>
+          </article>
+
+          <article class="story-card reveal">
+            <img src="assets/images/Aquanic Water_ Gym Hydration Confidence.png" alt="Aquanic hydration for an active lifestyle">
+            <div class="story-caption">
+              <span>ON THE MOVE</span>
+              <h3>Keep your day flowing.</h3>
+            </div>
+          </article>
+
+          <article class="story-card reveal">
+            <img src="assets/images/Aquanic Premium Water Kitchen Advertisement-9.png" alt="Aquanic water in a modern home setting">
+            <div class="story-caption">
+              <span>MADE FOR LIFE</span>
+              <h3>Small moments. Better hydration.</h3>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Minimalist Features Strip -->
+    <section class="section alt">
+      <div class="container">
+        <div class="feature-grid">
+          <article class="feature reveal">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+            </div>
+            <h3>Everyday Freshness</h3>
+            <p>Crisp, clean taste from the first glass in the morning to the last one at night.</p>
+          </article>
+
+          <article class="feature reveal">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            </div>
+            <h3>Doorstep Convenience</h3>
+            <p>Schedule your water delivery effortlessly without ever making an extra trip.</p>
+          </article>
+
+          <article class="feature reveal">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <h3>Here When You Need Us</h3>
+            <p>Have a question or need a quick refill? Our team is just a call or WhatsApp away.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Band -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-band reveal">
+          <div>
+            <h2>Ready for your next refill?</h2>
+            <p>Order online or message Aquanic directly and get fresh water delivered in a few simple steps.</p>
+          </div>
+          <a class="btn white" href="catalog.html">Start an Order ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+              </svg>
+            </span>
+            Aquanic
+          </a>
+          <p>Freshness in Every Drop. Everyday purified drinking water, delivered with care to homes and workplaces in Pune.</p>
+        </div>
+
+        <div>
+          <h4>Explore</h4>
+          <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="aboutus.html">About Aquanic</a>
+            <a href="#products">Our Water</a>
+            <a href="#delivery">Delivery</a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Information</h4>
+          <div class="footer-links">
+            <a href="privacypolicy.html">Privacy Policy</a>
+            <a href="terms.html">Terms & Conditions</a>
+            <a href="contactus.html">Contact Us</a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Get in Touch</h4>
+          <div class="footer-links">
+            <a href="tel:+919922512641">+91 99225 12641</a>
+            <a href="mailto:hello.aquanic@gmail.com">hello.aquanic@gmail.com</a>
+            <a href="https://wa.me/919922512641" target="_blank" rel="noopener">WhatsApp Aquanic</a>
+            <span>Pune, Maharashtra, India</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="copyright">
+        <span>© <span data-year></span> Aquanic. All rights reserved.</span>
+        <span>Freshness in Every Drop.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Bar -->
+  <div class="mobile-quick">
+    <a class="btn" href="catalog.html">Order Water Online</a>
+    <a class="btn secondary" href="https://wa.me/919922512641" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+
+  <script>
+    // Auto-update copyright year
+    document.querySelectorAll('[data-year]').forEach(el => {
+      el.textContent = new Date().getFullYear();
+    });
+
+    // Header scroll shadow
+    const siteNav = document.getElementById('siteNav');
+    window.addEventListener('scroll', () => {
+      siteNav.classList.toggle('scrolled', window.scrollY > 10);
+    }, { passive: true });
+
+    // Mobile drawer toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+
+    const closeDrawer = () => {
+      mobileDrawer.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      mobileDrawer.setAttribute('aria-hidden', 'true');
+    };
+
+    menuBtn.addEventListener('click', () => {
+      const isOpen = mobileDrawer.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+      mobileDrawer.setAttribute('aria-hidden', String(!isOpen));
+    });
+
+    mobileDrawer.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', closeDrawer);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeDrawer();
+    });
+
+    // Smooth scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
